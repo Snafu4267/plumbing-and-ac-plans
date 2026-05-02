@@ -1,8 +1,24 @@
 # P and A/C Ideas — Predictive Targeting System
 
-**Status:** PLAN ONLY (awaiting execution signal)  
+**Status:** PLAN ONLY for predictive phases below (property match, weather enrich, risk scoring, campaigns)—**unless** execution is explicitly signaled.  
+**Foundation already built:** Invoice → 7-tab owner workbook pipeline lives in this repo and on GitHub (see **Repository foundation** under Phase 1).  
 **Date Created:** 2026-05-02  
-**Version:** 1.0
+**Version:** 1.1
+
+---
+
+## Season map (same document — use when “Season 4” comes up)
+
+| Season | Maps to | What it is |
+|--------|---------|------------|
+| **Season 1** | Vision + core problem + success metric | Why proactive beats purely reactive |
+| **Season 2** | Data requirements + Phases 1–2 (ingest, weather) | Raw inputs and enrichment |
+| **Season 3** | Phase 3 | Risk scoring |
+| **Season 4** | Phase 4 | **Opportunity mapping** — who to target first (ranked list, geography, filters) |
+| **Season 5** | Phase 5 | Financial projection / ROI story |
+| **Season 6** | Phase 6 | Campaign export & contact formats |
+
+**Season 4 in one line:** turn ranked risk + filters into a **workable target list** (who gets the offer first). The **invoice workbook** (built separately) is how you **see strain, trends, and money-leak patterns** in your own history before you layer property enrichment—see Phase 4 below.
 
 ---
 
@@ -70,7 +86,21 @@ For each invoice date:
 ## Architecture
 
 ### Phase 1: Invoice Ingestion & Property Matching
-- Read 1 year of invoice CSV/JSON
+
+#### Repository foundation (already shipped — no separate doc fight needed)
+
+This work is **in the repo** so it does not depend on someone pasting links elsewhere:
+
+- **GitHub (web):** https://github.com/Snafu4267/plumbing-and-ac-plans  
+- **Owner workbook pipeline:** `src/invoice_review/` — ingest flexible CSVs, optional vendor **source profiles**, build Tabs 1–7, **`python -m invoice_review pipeline -i … -o …xlsx`**. Master checklist: root **`PLAN.md`** (invoice phases).  
+- **Planning handoff (Claude / low-energy):** `docs/invoice-review/planning-handoff.md` — same file on GitHub under `docs/invoice-review/`. Use when chats get long or tired; don’t rely on memory alone.  
+- **Workflow:** planning/narrative in **Claude**; implementation in **Cursor** with a one-line “contract” at the top of the chat.
+
+**What this gives you before property matching:** Same invoice history, smallest slice → full pool, **trends and weak points** where **“hurt” = money** when dollar fields exist; otherwise hours / OT / parts / ripple as labeled proxies.
+
+**Still future for this phase (predictive doc):** Parse address → match to property database (Zillow, assessor, etc.) → enrich with year built, system ages, value, loan type, owner type.
+
+- Read 1 year of invoice CSV/JSON (exports can feed both the **workbook pipeline** above and, later, enrichment jobs)
 - Parse address field
 - Match to property database (Zillow, county assessor, public property records)
 - Extract: year built, system ages, property value, loan type, owner type
@@ -93,7 +123,12 @@ For each invoice date:
   - Property type (older homes = higher risk)
 - **Output:** Risk tier (High / Medium / Low) for each property
 
-### Phase 4: Opportunity Mapping
+### Phase 4: Opportunity Mapping — **Season 4**
+
+**Purpose:** Move from “we scored risk” to “we know **who to call first**” — ranked, filtered, geography-aware.
+
+**Tied to what’s already updating in-repo:** The **Invoice Review workbook** answers *what kept hurting us in our own data* (labor strain, OT clusters, high-impact parts, ripple days, pattern notes). **Season 4** answers *which addresses and segments we pursue first* once property + risk tiers exist. Same history; different lens—operator memory vs. outbound list.
+
 - Identify all properties at High risk
 - Filter by:
   - Service area (geographic radius from your base)
@@ -101,6 +136,8 @@ For each invoice date:
   - Property value (higher value = better able to pay)
   - Owner type (primary residence = more stable than rental)
 - **Output:** Ranked list of properties to target with maintenance/repair offers
+
+**Continuity:** If planning chats won’t accept pasted scope, the **canonical** pointers are this file + `docs/invoice-review/planning-handoff.md` + GitHub—no one has to “add” the strategy elsewhere for it to be real.
 
 ### Phase 5: Financial Projection
 - Calculate revenue opportunity:
@@ -179,7 +216,8 @@ For each invoice date:
 
 ## Execution Readiness
 
-- [ ] Invoice data available (1 year, cleaned)
+- [x] **Invoice workbook pipeline** implemented (`invoice_review`, `pipeline` CLI, tests—see `PLAN.md`)
+- [ ] Invoice data available (1 year, cleaned) *for enrichment path*
 - [ ] Property database API identified (Zillow, assessor, etc.)
 - [ ] Weather API ready (Open-Meteo is free)
 - [ ] Loan type data source identified
