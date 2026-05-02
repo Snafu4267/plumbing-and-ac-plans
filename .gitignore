@@ -18,6 +18,9 @@ build/
 # Node (if you add a JS scraper later)
 node_modules/
 
+# Local AI / IDE settings (may contain secrets or machine paths)
+.claude/
+
 # OS and editor
 .DS_Store
 Thumbs.db
@@ -29,3 +32,5 @@ Thumbs.db
 data/raw/
 *.csv
 !**/fixtures/*.csv
+# Pilot lead lists (explicit schema under docs/lead-research/)
+!docs/lead-research/pilot*.csv

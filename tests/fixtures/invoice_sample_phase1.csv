@@ -1,0 +1,5 @@
+Job Date,Invoice ID,ADDRESS,Job Type,Hours,OT?,Outcome,Odd Column X
+2026-06-01,INV-1001,"123 Oak St","AC tune-up",8,yes,resolved,keeper
+06/02/2026,INV-1002,,install,foo,no,completed,another
+BAD-DATE,,MINIMAL ROW,,,,,
+2026-06-03,INV-1003,9 Pine,misc,not-a-number,maybe?,follow up,zzz

@@ -1,0 +1,26 @@
+Step One — Structural Review Instruction (Cursor)
+
+Analyze the following V1 plan exactly as written.
+Do not extrapolate or add new line items.
+Do not invent scenarios, users, systems, data, or workflows.
+Do not assume access to proprietary tools, APIs, organizations, or files.
+Your task is to:
+
+Preserve all original intent and scope.
+Reorder the plan into a clear, logical sequence only if ordering issues exist.
+Break the plan into discrete modules based solely on what is explicitly present.
+For each module, identify:
+
+Purpose
+Inputs (only what is explicitly stated or clearly implied)
+Outputs (only what is explicitly stated or clearly implied)
+
+
+Ensure dependencies between modules are ordered correctly.
+Flag gaps, ambiguities, or ordering issues without filling them in.
+
+Do not rephrase intent unless required for ordering or clarity.
+Provide exact, grounded feedback only, strictly derived from the supplied material.
+If advanced ideas, optimizations, or improvements are identified beyond the current scope, list them only in a clearly labeled section at the end for later review. Do not integrate them into the core plan.
+The output must remain suitable for a planning‑phase handoff and must not include implementation details.
+
